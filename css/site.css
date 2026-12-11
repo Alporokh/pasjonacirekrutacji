@@ -645,3 +645,48 @@ button, input { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* City cards inside Zasięg */
+.cities__cards { margin-top: 48px; text-align: left; }
+@media (max-width: 639px) { .cities__cards { margin-top: 32px; } }
+
+/* ======================================================
+   Article (blog/…)
+   ====================================================== */
+.post { padding: 72px 0 112px; }
+.post__inner { max-width: calc(760px + 2 * var(--pad-x)); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 14px; color: var(--text-2); margin-bottom: 28px; }
+.crumbs a { color: var(--text-accent); font-weight: 600; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post__head { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+.post__title { font: 700 52px/1.08 var(--font-display); letter-spacing: -0.03em; }
+.post__meta { font-size: 14px; color: var(--text-2); }
+.prose { font-size: 18px; line-height: 1.75; color: var(--text); }
+.prose > * + * { margin-top: 20px; }
+.prose h2 { font: 700 30px/1.2 var(--font-display); letter-spacing: -0.02em; margin-top: 56px; }
+.prose h3 { font: 600 21px/1.35 var(--font-display); margin-top: 32px; }
+.prose ul { list-style: disc; padding-left: 1.3em; }
+.prose li + li { margin-top: 10px; }
+.prose li::marker { color: var(--bg-accent); }
+.prose a { color: var(--text-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.prose a:hover { color: var(--bg-accent); }
+.prose strong { font-weight: 600; }
+.prose .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: #fff; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.prose th { background: var(--bg-inverse); color: #fff; text-align: left; font-weight: 600; padding: 14px 18px; }
+.prose td { padding: 14px 18px; border-top: 1px solid var(--border); vertical-align: top; }
+.prose td:last-child { color: var(--text-2); }
+.post__faq { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }
+.post__faq > h2 { font: 700 30px/1.2 var(--font-display); letter-spacing: -0.02em; margin-bottom: 8px; }
+.post__faq .qa summary h3 { flex: 1; margin: 0; }
+.post__cta { margin-top: 64px; flex-direction: column; align-items: flex-start; gap: 24px; }
+.post__cta .h3 { color: #fff; }
+@media (max-width: 639px) {
+  .post { padding: 40px 0 72px; }
+  .post__title { font-size: 34px; }
+  .prose { font-size: 17px; }
+  .prose h2, .post__faq > h2 { font-size: 25px; margin-top: 44px; }
+  .prose th, .prose td { padding: 12px 14px; }
+}
+.qa__a a, .hh .body a { color: var(--text-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hh .body a { color: #fff; }
