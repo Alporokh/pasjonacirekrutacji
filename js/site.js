@@ -78,7 +78,7 @@
 
   const navLinks = [...document.querySelectorAll('.nav a')];
   const sections = [...new Set(navLinks.map((a) => a.getAttribute('href')))]
-    .map((id) => document.querySelector(id)).filter(Boolean);
+    .filter((h) => /^#[\w-]+$/.test(h || '')).map((id) => document.querySelector(id)).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
