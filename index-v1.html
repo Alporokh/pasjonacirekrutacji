@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pl" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasjonaci Rekrutacji: rekrutacja stała pracowników w Poznaniu</title>
+<meta name="description" content="Agencja rekrutacji stałej z Poznania. Znajdujemy pracowników produkcji, logistyki, techniki i sprzedaży, którzy zostają w firmie. Gwarancja bezpłatnej wymiany.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pasjonaci Rekrutacji: pracownicy na stałe, nie na chwilę">
+<meta property="og:description" content="Rekrutacja stała dla firm z Poznania i Wielkopolski, z gwarancją bezpłatnej wymiany.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F4F7FB">
+<!-- <link rel="canonical" href="https://www.pasjonacirekrutacji.pl/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+/* Design system C "Niebieski" (client's own): granat, niebieski, błękit, morski; Plus Jakarta Sans + Inter */
+:root {
+  --p-bg: #F4F7FB; --p-surface: #E8EFFB; --p-ink: #0A1A33; --p-muted: #4F5B6E;
+  --p-accent: #1D5BD8; --p-accent-ink: #FFFFFF; --p-action: #1D5BD8; --p-action-ink: #FFFFFF;
+  --p-inv-bg: #0A1A33; --p-inv-surface: #14294D; --p-inv-ink: #FFFFFF; --p-inv-muted: #B4C8F2;
+  --p-inv-accent: #38BDF8; --p-inv-accent-ink: #0A1A33; --p-inv-action: #1D5BD8; --p-inv-action-ink: #FFFFFF;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif; --font-text: "Inter", system-ui, sans-serif;
+  --display-weight: 700; --display-tracking: -0.025em; --display-tracking-xl: -0.035em; --ly-scale: 1;
+  --pr-dot: #38BDF8; --pr-teal: #0E8C7E; --pr-teal-ink: #0B7366; --pr-white: #FFFFFF;
+}
+
+/* the logo: znak "Pinezka P" + nazwa */
+.pr-logo { display: inline-flex; align-items: center; gap: 10px; }
+.pr-logo svg { width: 28px; height: 34px; flex: none; }
+.pr-logo__name { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
+.pr-logo__name b { font-weight: 700; }
+.pr-logo__name span { font-weight: 400; }
+.pr-logo svg { color: var(--ink); }
+
+@media (max-width: 639px) { .pr-logo__name { font-size: 17px; } .pr-logo svg { width: 22px; height: 27px; } }
+@media (max-width: 429px) { .nav .pr-logo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+/* hero: the shortlist card over the photograph */
+.pr-short { position: absolute; z-index: 2; right: var(--s-5); bottom: var(--s-5); width: min(360px, calc(100% - 2 * var(--s-5)));
+  background: var(--pr-white); color: var(--p-ink); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-3); }
+.pr-short__tag { display: inline-flex; align-items: center; gap: 6px; color: var(--pr-teal-ink); font-size: 13px; font-weight: 600; }
+.pr-short__tag svg { width: 14px; height: 14px; }
+.pr-short__head { display: grid; gap: 2px; }
+.pr-short__head b { font: 600 17px/1.3 var(--font-display); }
+.pr-short__head span { font-size: 13px; color: var(--p-muted); }
+.pr-cand { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.pr-cand__av { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--p-accent); font: 600 13px/1 var(--font-text); }
+.pr-cand__who { display: grid; gap: 2px; min-width: 0; }
+.pr-cand__who b { font-size: 14px; font-weight: 600; }
+.pr-cand__who span { font-size: 13px; color: var(--p-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-match { font-size: 14px; font-weight: 600; color: var(--p-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-short__foot { display: flex; align-items: center; gap: var(--s-2); font-size: 13px; color: var(--pr-teal-ink); font-weight: 500; }
+/* the hero's entrance: the shortlist fills in once on load, row by row */
+@media (prefers-reduced-motion: no-preference) {
+  .pr-short { animation: pr-rise .7s cubic-bezier(.2,.7,.2,1) .35s both; }
+  .pr-cand, .pr-short__foot { animation: pr-row .5s cubic-bezier(.2,.7,.2,1) both; }
+  .pr-cand:nth-of-type(1) { animation-delay: .8s; } .pr-cand:nth-of-type(2) { animation-delay: 1.05s; } .pr-cand:nth-of-type(3) { animation-delay: 1.3s; }
+  .pr-short__foot { animation-delay: 1.6s; }
+  .pr-match { animation: pr-pop .45s cubic-bezier(.3,1.4,.5,1) both; }
+  .pr-cand:nth-of-type(1) .pr-match { animation-delay: 1.05s; } .pr-cand:nth-of-type(2) .pr-match { animation-delay: 1.3s; } .pr-cand:nth-of-type(3) .pr-match { animation-delay: 1.55s; }
+}
+@keyframes pr-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pr-row { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes pr-pop { from { opacity: 0; transform: scale(.6); } }
+
+.pr-checks { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-6) 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 500; }
+.pr-checks li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.pr-checks svg { width: 16px; height: 16px; color: var(--pr-teal); }
+
+/* eyebrow label from the design system */
+.pr-eyebrow { color: var(--p-accent); font: 600 13px/1.4 var(--font-text); letter-spacing: .04em; margin: 0; }
+.ground-inverse .pr-eyebrow { color: var(--p-inv-accent); }
+
+/* statement */
+#o-nas .mo-wh__text { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--display-tracking-xl); }
+
+/* industries: photo cards */
+#branze .pr-ind { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+#branze .pr-ind__img { height: clamp(200px, 32vh, 320px); overflow: hidden; border-radius: var(--r-lg); }
+#branze .pr-ind__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#branze .pr-ind__body { display: grid; gap: var(--s-2); padding-top: var(--s-5); }
+#branze .pr-ind__body h3 { font: 600 20px/1.3 var(--font-display); letter-spacing: -0.01em; }
+#branze .pr-ind__body p { font-size: 16px; line-height: 1.55; }
+#branze .pr-ind__go { margin-top: var(--s-2); color: var(--p-accent); font-weight: 600; font-size: 15px; }
+.pr-ic { width: 40px; height: 40px; border-radius: var(--r-md); display: grid; place-items: center; background: #E3F3F1; color: var(--pr-teal); }
+.pr-ic svg { width: 20px; height: 20px; }
+
+/* roles + headhunting */
+#role .rows li { align-items: start; }
+#role .rows .rows__name small { display: block; font-weight: 400; color: var(--p-muted); font-size: 15px; line-height: 1.5; margin-top: 4px; }
+.pr-hh { border-radius: var(--r-lg); padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: var(--s-4); }
+.pr-hh__photo { margin: calc(-1 * clamp(24px, 4vw, 48px)) calc(-1 * clamp(24px, 4vw, 48px)) var(--s-3); flex: 1 1 auto; min-height: 180px; overflow: hidden; position: relative; }
+.pr-hh__photo img { position: absolute; inset: 0; }
+.pr-hh__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pr-hh h3, #branze h3.pr-sub, .faq .faq__item > h3 { font: 600 20px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.pr-hh p { color: var(--p-inv-ink); font-size: 17px; line-height: 1.6; max-width: 52ch; }
+
+/* process */
+.pr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
+.pr-steps li { display: grid; gap: var(--s-2); }
+.pr-steps .pr-num { width: 40px; height: 40px; border-radius: 999px; background: var(--p-accent); color: #fff; display: grid; place-items: center; font: 700 16px/1 var(--font-display); }
+.pr-steps h3 { font: 600 20px/1.3 var(--font-display); margin-bottom: 4px; }
+.pr-steps p { font-size: 16px; line-height: 1.6; }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit, 600px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* guarantee */
+.pr-shield { width: 56px; height: 56px; color: var(--pr-teal); }
+.pr-gcard { background: var(--pr-white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s-5); }
+.pr-gcard__head { display: flex; justify-content: space-between; gap: var(--s-3); font-size: 14px; color: var(--p-muted); margin: 0; }
+.pr-gcard__head b { font: 600 17px/1.3 var(--font-display); color: var(--p-ink); }
+.pr-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.pr-tl li { position: relative; display: grid; gap: 2px; padding-left: 36px; }
+.pr-tl li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); background: #fff; box-sizing: border-box; }
+.pr-tl li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 26px; bottom: calc(-1 * var(--s-5) + 4px); width: 2px; background: var(--line); transform-origin: top; }
+.pr-tl li.is-done::before { background: var(--pr-teal); border-color: var(--pr-teal); }
+.pr-tl li.is-done::after { background: var(--pr-teal); }
+.pr-tl li.is-now::before { border-color: var(--p-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--p-accent) 18%, transparent); }
+.pr-tl b { font-size: 16px; font-weight: 600; }
+.pr-tl span { font-size: 14px; color: var(--p-muted); }
+.pr-gchecks { margin-top: var(--s-5); font-weight: 500; }
+.pr-gchecks li::before { background: var(--pr-teal); }
+
+/* why us */
+.pr-whys { margin-top: var(--s-7); }
+#role h3.pr-sub { margin-bottom: var(--s-4); }
+.pr-why { background: var(--pr-white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+.pr-why { grid-template-columns: 40px 1fr; column-gap: var(--s-3); }
+.pr-why h3 { font: 600 20px/1.3 var(--font-display); margin: 0; align-self: center; }
+.pr-why p { grid-column: 1 / -1; }
+.pr-why p { font-size: 16px; line-height: 1.6; }
+
+/* contact */
+.pr-contact-list { margin: var(--s-6) 0 0; display: grid; gap: var(--s-4); }
+.pr-contact-list dt { font-size: 13px; font-weight: 600; color: var(--p-inv-muted); }
+.pr-contact-list dd { margin: 0; font-size: 18px; font-weight: 500; }
+.pr-contact-list a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+
+.pr-formcol h3 { font: 600 20px/1.3 var(--font-display); margin-bottom: var(--s-5); }
+.pr-formcol .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.pr-formcol .field--wide, .pr-formcol .btn-row, .pr-formcol .form__status, .pr-formcol .t-small { grid-column: 1 / -1; }
+.pr-formcol .btn-row .btn { width: 100%; }
+@media (max-width: 639px) { .pr-formcol .form { grid-template-columns: 1fr; } }
+
+#stopka { padding-top: var(--s-8); }
+@media (max-width: 429px) { #stopka .btn--xl { font-size: 18px; padding-inline: var(--s-4); } }
+/* phone: the shortlist stands on its own under the words */
+@media (max-width: 639px) {
+  .hero--split .hero__media { background: none; overflow: visible; min-height: 0; flex: none; }
+  .hero--split .hero__media > img { display: none; }
+  .pr-short { position: relative; inset: auto; width: 100%; }
+}
+@media (max-width: 639px) {
+  .pr-hide-phone, .pr-checks, .pr-short__head span, .pr-cand:nth-of-type(3), .pr-short__foot { display: none; }
+  #branze .pr-ind__img { height: 140px; }
+  #branze .pr-ind__body { padding-top: var(--s-3); gap: var(--s-1); }
+  #role > .span-6:first-child { display: none; }
+  .pr-whys > .pr-why:last-child, .pr-gchecks { display: none; }
+  #branze .pr-ind__body h3 { font-size: 18px; }
+  #branze .pr-ind__go { display: none; }
+  .pr-hh__photo { display: none; }
+  #role .rows .rows__name small { font-size: 14px; }
+  .pr-why { grid-template-columns: 40px 1fr; column-gap: var(--s-3); padding: var(--s-4); }
+  .pr-why h3 { margin-top: 0; align-self: center; font-size: 18px; }
+  .pr-why p { grid-column: 1 / -1; }
+}
+@media (max-width: 1279px) {
+  #branze .pr-ind__img { height: clamp(140px, 20vh, 240px); }
+  #branze .pr-ind__go, #role .rows .rows__name small, .pr-hh__photo { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #branze .group > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #branze .group > .grid > .pr-ind { grid-column: auto; }
+  #gwarancja { --h: 2; }
+}
+/* footer logo on dark */
+.pr-formcol .t-small.muted { color: var(--p-inv-ink); }
+.pr-formcol .link { color: var(--p-inv-accent); }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split (dealt film; the client's mockup asks for the split with the shortlist card), nav split, close photo,
+     footer dark (the client's mockup), rhythm space, buttons solid, mark: the client's own "Pinezka P"
+     palette: the client's design system C "Niebieski"; fonts: Plus Jakarta Sans + Inter (client's)
+     moments: word-highlight (#o-nas), picture-develops (#proces) -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pin" viewBox="0 0 56 68"><path fill="currentColor" d="M10 0h18a28 28 0 0 1 0 56h-6v4a8 8 0 0 1-16 0V4a4 4 0 0 1 4-4z"/><circle cx="28" cy="28" r="11" fill="#38BDF8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Przejdź do treści</a>
+    <a class="nav__logo pr-logo" href="#top" aria-label="Pasjonaci Rekrutacji, strona główna">
+      <svg viewBox="0 0 56 68" aria-hidden="true"><use href="#pin"/></svg>
+      <span class="pr-logo__name"><b>pasjonaci</b> <span>rekrutacji</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Główna">
+      <div class="nav__item">
+        <a class="nav__link" href="#branze">Branże <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#branze">
+              <div class="panel"><img class="frame__img" src="assets/img/wozek.jpg" alt="Operator wózka widłowego przewozi palety w magazynie" loading="lazy"></div>
+              <span class="t-card">Produkcja i logistyka</span>
+              <span class="t-small muted">Operatorzy, magazynierzy, monterzy</span>
+            </a>
+            <a class="menu-card span-4" href="#branze">
+              <div class="panel"><img class="frame__img" src="assets/img/technika.jpg" alt="Mechanik szlifuje element na szlifierce" loading="lazy"></div>
+              <span class="t-card">Technika i utrzymanie ruchu</span>
+              <span class="t-small muted">Mechanicy, elektrycy, automatycy</span>
+            </a>
+            <a class="menu-card span-4" href="#branze">
+              <div class="panel"><img class="frame__img" src="assets/img/biuro.jpg" alt="Specjalistka robi notatki przy biurku z laptopem" loading="lazy"></div>
+              <span class="t-card">Sprzedaż i obsługa klienta</span>
+              <span class="t-small muted">Handlowcy, doradcy, call center</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#proces">Proces</a></div>
+      <div class="nav__item"><a class="nav__link" href="#gwarancja">Gwarancja</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Pytania</a></div>
+      <div class="nav__item"><a class="nav__link" href="#kontakt">Kontakt</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#kontakt">Umów rozmowę</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <p class="pr-eyebrow">Agencja rekrutacyjna · Poznań</p>
+        <h1 id="hero-h">Pracownicy na stałe, nie na chwilę.</h1>
+        <p class="hero__lead">Rekrutacja stała dla firm z Poznania i Wielkopolski. <span class="pr-hide-phone">Produkcja, logistyka, technika i sprzedaż. </span>Jeśli zatrudniona osoba odejdzie w okresie gwarancji, znajdziemy kolejną bez dodatkowych kosztów.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#kontakt">Umów bezpłatną rozmowę<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#proces">Zobacz, jak pracujemy</a>
+        </div>
+        <ul class="pr-checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gwarancja wymiany</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tylko rekrutacja stała</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>KRAZ 29500</li>
+        </ul>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/zespol.jpg" alt="Zespół przy stole podaje sobie ręce po spotkaniu rekrutacyjnym" style="--ly-pos: 55% 40%" fetchpriority="high" data-source="client" data-subject="spotkanie zespołu">
+        <div class="pr-short" role="img" aria-label="Przykładowa shortlista: trzech sprawdzonych kandydatów na operatora wózka widłowego">
+          <div class="pr-short__head"><span class="pr-short__tag"><svg aria-hidden="true"><use href="#i-check"/></svg>Shortlista gotowa</span><b>Operator wózka widłowego · Poznań</b><span>3 z 41 kandydatów po rozmowach i weryfikacji</span></div>
+          <div class="pr-cand"><span class="pr-cand__av">MW</span><span class="pr-cand__who"><b>Marek W.</b><span>UDT, 6 lat w magazynie</span></span><span class="pr-match">94%</span></div>
+          <div class="pr-cand"><span class="pr-cand__av">AK</span><span class="pr-cand__who"><b>Anna K.</b><span>UDT, praca zmianowa</span></span><span class="pr-match">91%</span></div>
+          <div class="pr-cand"><span class="pr-cand__av">TL</span><span class="pr-cand__who"><b>Tomasz L.</b><span>Wysoki skład, 4 lata</span></span><span class="pr-match">88%</span></div>
+          <div class="pr-short__foot"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Spotkania z Tobą: czwartek, 10:00–13:00</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="o-nas" data-moment="word-highlight" aria-label="O nas">
+    <div class="wrap">
+      <p class="pr-eyebrow">O nas</p>
+      <p class="mo-wh__text">Pracowaliśmy w agencjach pracy tymczasowej i sami zarządzaliśmy zespołami. Dlatego rekrutujemy z perspektywy biznesu: słuchamy, pytamy o Twój zespół i szukamy ludzi, którzy <strong>zostaną na lata</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section g2" id="branze" aria-labelledby="branze-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <p class="pr-eyebrow">Branże</p>
+          <h2 id="branze-h">Rekrutacja w produkcji, technice i sprzedaży.</h2>
+        </div>
+        <div class="grid">
+          <a class="pr-ind span-4" href="#role">
+            <div class="pr-ind__img"><img src="assets/img/wozek.jpg" alt="Operator wózka widłowego przewozi palety w magazynie" loading="lazy" data-source="client" data-subject="magazyn"></div>
+            <div class="pr-ind__body"><h3>Produkcja i logistyka</h3><p>Operatorzy maszyn, monterzy, magazynierzy, operatorzy wózków widłowych i brygadziści.</p><span class="pr-ind__go">Zobacz stanowiska →</span></div>
+          </a>
+          <a class="pr-ind span-4" href="#role">
+            <div class="pr-ind__img"><img src="assets/img/technika.jpg" alt="Mechanik w okularach szlifuje element na szlifierce" loading="lazy" style="object-position: 50% 30%" data-source="client" data-subject="warsztat"></div>
+            <div class="pr-ind__body"><h3>Technika i utrzymanie ruchu</h3><p>Mechanicy, elektrycy, automatycy, ślusarze i technicy utrzymania ruchu.</p><span class="pr-ind__go">Zobacz stanowiska →</span></div>
+          </a>
+          <a class="pr-ind span-4" href="#role">
+            <div class="pr-ind__img"><img src="assets/img/biuro.jpg" alt="Specjalistka w okularach robi notatki przy biurku z laptopem" loading="lazy" style="object-position: 50% 30%" data-source="client" data-subject="biuro"></div>
+            <div class="pr-ind__body"><h3>Sprzedaż i obsługa klienta</h3><p>Handlowcy, przedstawiciele terenowi, doradcy klienta, konsultanci call center i specjaliści ds. reklamacji.</p><span class="pr-ind__go">Zobacz stanowiska →</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="grid" id="role">
+        <div class="span-6">
+          <h3 class="pr-sub">Stanowiska, które obsadzamy najczęściej</h3>
+          <ul class="rows">
+            <li><span class="rows__name">Produkcja i magazyn<small>Operatorzy maszyn, ustawiacze, monterzy, konfekcjonerzy, pracownicy pomocniczy</small></span></li>
+            <li><span class="rows__name">Kadra techniczna<small>Operatorzy wózków, mechanicy, elektrycy, automatycy, ślusarze, technicy UR</small></span></li>
+            <li><span class="rows__name">Biuro i planowanie<small>Planiści, specjaliści ds. optymalizacji, kierownicy zmian</small></span></li>
+            <li><span class="rows__name">Sprzedaż i obsługa<small>Doradcy klienta, handlowcy, przedstawiciele, call center, reklamacje</small></span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 ground-inverse pr-hh">
+          <div class="pr-hh__photo"><img src="assets/img/analiza.jpg" alt="Raporty z wykresami i laptop na drewnianym biurku" loading="lazy" data-source="client" data-subject="raporty"></div>
+          <h3>Headhunting i kadra zarządzająca</h3>
+          <p>Kierownicy produkcji, dyrektorzy sprzedaży, menedżerowie logistyki. Docieramy bezpośrednio do osób, które dziś nie szukają pracy: dyskretnie i bez ogłoszeń.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#kontakt">Zapytaj o headhunting<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proces" aria-labelledby="proces-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <p class="pr-eyebrow">Jak pracujemy</p>
+          <h2 id="proces-h">Trzy kroki do pracownika, który zostaje.</h2>
+        </div>
+        <ol class="pr-steps">
+          <li><span class="pr-num">1</span><h3>Krok 1: rozmowa o Twojej firmie</h3><p>Poznajemy Twój zespół i realia stanowiska. Ustalamy profil kandydata, wynagrodzenie i termin.</p></li>
+          <li><span class="pr-num">2</span><h3>Krok 2: wyszukiwanie kandydatów</h3><p>Sourcing, headhunting, testy kompetencji i pogłębione rozmowy. Każdą osobę sprawdzamy, zanim ją zobaczysz.</p></li>
+          <li><span class="pr-num">3</span><h3>Krok 3: shortlista kandydatów</h3><p>Przedstawiamy sprawdzonych kandydatów, a decyzja należy do Ciebie. Jesteśmy w kontakcie także po zatrudnieniu.</p></li>
+        </ol>
+      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/img/rozmowa.jpg" alt="Rozmowa rekrutacyjna przy stole w jasnym biurze" width="1000" height="1500" loading="lazy" data-source="client" data-subject="rozmowa rekrutacyjna"></figure>
+    </div>
+  </section>
+
+  <section class="section ground-surface g2m" id="gwarancja" aria-labelledby="gwarancja-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6">
+          
+          <div class="section-head">
+            <h2 id="gwarancja-h">Gwarancja bezpłatnej wymiany pracownika.</h2>
+            <p>Jeśli zatrudniona przez nas osoba odejdzie lub się nie sprawdzi w okresie gwarancji, rekrutujemy od nowa bez dodatkowej opłaty. Warunki zapisujemy w umowie.</p>
+          </div>
+          <ul class="checks pr-gchecks">
+          <li>Ten sam opiekun, który zna już Twoją firmę</li>
+          <li>Jasne warunki zapisane w umowie</li>
+          <li>Kontakt z Tobą i pracownikiem po zatrudnieniu</li>
+        </ul>
+        </div>
+        <div class="span-6 start-7 pr-gcard" role="img" aria-label="Przykład wymiany: pracownik odchodzi w okresie gwarancji, ponowna rekrutacja za 0 zł, nowa shortlista po dwóch tygodniach">
+          <p class="pr-gcard__head"><b>Gwarancja wymiany</b><span>Magazynier · Swarzędz</span></p>
+          <ol class="pr-tl">
+            <li class="is-done"><b>Pracownik odchodzi</b><span>Dzień 47 z okresu gwarancji</span></li>
+            <li class="is-done"><b>Ponowna rekrutacja</b><span>Ten sam opiekun, koszt 0 zł</span></li>
+            <li class="is-now"><b>Nowa shortlista</b><span>3 sprawdzonych kandydatów</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="grid pr-whys">
+        <div class="pr-why span-3"><span class="pr-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1" fill="currentColor"/></svg></span><h3>Tylko rekrutacja stała</h3><p>Szukamy ludzi do Twojego zespołu na lata, a nie do zapełnienia grafiku na kolejny miesiąc.</p></div>
+        <div class="pr-why span-3"><span class="pr-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 17c.6-3 2.8-5 5.5-5s4.9 2 5.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 11c2.3 0 4 1.6 4.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>Doświadczony zespół</h3><p>Sourcing, headhunting i analiza rynku pracy. Znamy realia agencji i zarządzania zespołami.</p></div>
+        <div class="pr-why span-3"><span class="pr-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Znamy Poznań i Wielkopolskę</h3><p>Wiemy, gdzie są kandydaci, ile oczekują i co ich przekonuje do zmiany pracy.</p></div>
+        <div class="pr-why span-3"><span class="pr-ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 2.6v5.2c0 4.2-3 7.6-7 8.9-4-1.3-7-4.7-7-8.9V4.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10l2.2 2.2L13.5 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Gwarancja i umowa</h3><p>Bezpłatna wymiana w okresie gwarancji. Agencja zatrudnienia z wpisem do rejestru KRAZ 29500.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <p class="pr-eyebrow">FAQ</p>
+          <h2 id="faq-h">Pytania o rekrutację stałą.</h2>
+          <p>Nie znalazłeś odpowiedzi? Zadzwoń: <a class="link" href="tel:+48724573537">724 573 537</a></p>
+        </div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Ile kosztuje rekrutacja pracownika?</h3><p>Koszt zależy od stanowiska, poziomu i liczby osób do zatrudnienia. Po krótkiej rozmowie przygotujemy wycenę na piśmie, bez zobowiązań.</p></div>
+        <div class="faq__item"><h3>Ile trwa rekrutacja?</h3><p>To zależy od stanowiska i dostępności kandydatów. Termin pierwszej shortlisty ustalamy na starcie współpracy.</p></div>
+        <div class="faq__item"><h3>Czym różni się rekrutacja stała od pracy tymczasowej?</h3><p>W rekrutacji stałej kandydat podpisuje umowę bezpośrednio z Twoją firmą i zostaje w Twoim zespole. Agencja pracy tymczasowej zatrudnia pracownika u siebie i kieruje go do Ciebie na określony czas.</p></div>
+        <div class="faq__item"><h3>Jak działa gwarancja wymiany?</h3><p>Jeśli zatrudniona osoba odejdzie lub nie sprawdzi się w okresie gwarancji, prowadzimy rekrutację ponownie bez dodatkowej opłaty. Długość gwarancji zapisujemy w umowie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse g2m" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <p class="pr-eyebrow">Kontakt</p>
+          <h2 id="kontakt-h">Porozmawiajmy o Twojej rekrutacji.</h2>
+          <p>Zadzwoń albo zostaw kontakt. Oddzwonimy, zapytamy o stanowisko i powiemy, jak możemy pomóc. Przy kawie, przez telefon albo mailowo.</p>
+        </div>
+        <dl class="pr-contact-list">
+          <div><dt>Telefon</dt><dd><a href="tel:+48724573537">+48 724 573 537</a></dd></div>
+          <div><dt>Biuro</dt><dd>ul. Wągrowska, Poznań</dd></div>
+          <div><dt>Rejestr agencji zatrudnienia</dt><dd>KRAZ 29500</dd></div>
+        </dl>
+      </div>
+      <div class="span-6 start-7 pr-formcol">
+        <h3>Formularz kontaktowy</h3>
+        <form class="form" action="mailto:kontakt@pasjonacirekrutacji.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Twoje zapytanie jest u nas. Oddzwonimy w ciągu jednego dnia roboczego." novalidate>
+          <div class="field"><label for="f-name">Imię i nazwisko</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Wpisz imię i nazwisko.</p></div>
+          <div class="field"><label for="f-firm">Firma</label>
+            <input id="f-firm" name="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="f-tel">Telefon</label>
+            <input id="f-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+            <p class="field__error" id="f-tel-err" hidden>Wpisz numer telefonu, pod którym oddzwonimy.</p></div>
+          <div class="field"><label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Wpisz adres e-mail ze znakiem @.</p></div>
+          <div class="field field--wide"><label for="f-need">Kogo szukasz?</label>
+            <input id="f-need" name="need" type="text" autocomplete="off" required aria-describedby="f-need-err">
+            <p class="field__error" id="f-need-err" hidden>Napisz, na jakie stanowisko szukasz pracownika.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Wyślij zapytanie</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">Oddzwonimy w ciągu jednego dnia roboczego. Administratorem danych jest Pasjonaci Rekrutacji, szczegóły w <a class="link" href="polityka-prywatnosci.html">polityce prywatności</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="stopka" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Wolisz zadzwonić?</h2>
+        <p>Opowiedz nam o stanowisku. Od razu powiemy, jak możemy pomóc i ile to potrwa.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="tel:+48724573537">Zadzwoń: 724 573 537<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo pr-logo" href="#top" aria-label="Pasjonaci Rekrutacji, na górę strony"><svg viewBox="0 0 56 68" aria-hidden="true"><use href="#pin"/></svg><span class="pr-logo__name"><b>pasjonaci</b> <span>rekrutacji</span></span></a>
+          <p class="footer__lede">Agencja rekrutacji stałej z Poznania.</p>
+        </div>
+        <div class="span-3 start-6 footer__col"><h3>Usługi</h3><ul><li><a href="#branze">Rekrutacja stała</a></li><li><a href="#role">Headhunting</a></li><li><a href="#branze">Produkcja i logistyka</a></li><li><a href="#branze">Sprzedaż i obsługa klienta</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Firma</h3><ul><li><a href="#proces">Jak pracujemy</a></li><li><a href="#gwarancja">Gwarancja</a></li><li><a href="#o-nas">O nas</a></li><li><a href="#faq">Pytania</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+48724573537">724 573 537</a></li><li>ul. Wągrowska, Poznań</li><li>KRAZ 29500</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Pasjonaci Rekrutacji</span><a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
