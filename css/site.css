@@ -353,6 +353,9 @@ button, input { font: inherit; color: inherit; }
 .contact__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
 .contact .h2, .contact .lead { max-width: 520px; }
 .contact .lead { color: var(--text-inverse-muted); }
+.coffee__e { display: inline-grid; margin-left: .25em; vertical-align: baseline; }
+.coffee__e > span { grid-area: 1 / 1; opacity: 0; }
+.coffee__e > .coffee__smile { opacity: 1; }
 .contact__rows { display: flex; flex-direction: column; gap: 18px; font-weight: 600; }
 .contact__rows li { display: flex; align-items: center; gap: 14px; }
 .contact__rows img { width: 24px; height: 24px; }
@@ -704,3 +707,20 @@ button, input { font: inherit; color: inherit; }
 }
 .qa__a a, .hh .body a { color: var(--text-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hh .body a { color: #fff; }
+
+/* Contact heading: ☕ → 📱 → ✉️ → 🙂, each lighting up its word */
+@media (prefers-reduced-motion: no-preference) {
+  .js .coffee__e > .coffee__smile { opacity: 0; }
+  .js .is-in .coffee__e > span:not(.coffee__smile) { animation: coffee-pass .8s var(--ease-out) calc(var(--k) * .8s + .4s) both; }
+  .js .is-in .coffee__w { animation: coffee-word .8s ease calc(var(--k) * .8s + .4s) both; }
+  .js .is-in .coffee__e > .coffee__smile { animation: coffee-land .6s var(--ease-spring) 2.8s both, coffee-wiggle .9s ease-in-out 3.5s; }
+}
+@keyframes coffee-pass {
+  0% { opacity: 0; transform: translateY(40%) scale(.4); }
+  20% { opacity: 1; transform: none; }
+  75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-40%) scale(.6); }
+}
+@keyframes coffee-word { 0%, 100% { color: inherit; } 20%, 75% { color: var(--sky); } }
+@keyframes coffee-land { from { opacity: 0; transform: translateY(40%) scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes coffee-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } }

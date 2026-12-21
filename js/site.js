@@ -223,19 +223,22 @@
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const heads = [...document.querySelectorAll('h2.h2')];
+  // .coffee has its own emoji moment; <br> is kept as a line break while typing
+  const heads = [...document.querySelectorAll('h2.h2:not(.coffee)')];
+  const flat = (n) => [...n.childNodes].map((c) => (c.nodeName === 'BR' ? '\n' : c.nodeType === 3 ? c.textContent : flat(c))).join('');
   heads.forEach((h) => {
-    const text = h.textContent;
+    const text = flat(h);
     h.dataset.ghost = text;
-    h.setAttribute('aria-label', text);
+    h.dataset.ghostHtml = h.innerHTML;
+    h.setAttribute('aria-label', text.replace(/\s+/g, ' ').trim());
     const inner = document.createElement('span');
     inner.className = 'gt';
     inner.setAttribute('aria-hidden', 'true');
     // one span per character; hidden characters keep their space, so the heading never reflows
     [...text].forEach((c) => {
-      const sp = document.createElement('span');
+      const sp = document.createElement(c === '\n' ? 'br' : 'span');
       sp.className = 'gt-c';
-      sp.textContent = c;
+      if (c !== '\n') sp.textContent = c;
       inner.appendChild(sp);
     });
     h.textContent = '';
@@ -278,7 +281,8 @@
     }
     await sleep(1400);
     h.classList.remove('is-typing');
-    h.textContent = h.dataset.ghost;
+    h.innerHTML = h.dataset.ghostHtml;
+    h.removeAttribute('aria-label');
   };
 
   const io = new IntersectionObserver((entries) => {
