@@ -552,11 +552,14 @@ button, input { font: inherit; color: inherit; }
 /* ======================================================
    Responsive
    ====================================================== */
+@media (max-width: 1640px) {
+  .nav { gap: 20px; }
+  .header__actions .phone { display: none; }
+}
 @media (max-width: 1360px) {
   :root { --pad-x: 64px; }
-  .nav { gap: 22px; }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1320px) {
   .nav { display: none; }
   .burger { display: block; }
   .nav.is-open {
