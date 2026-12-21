@@ -560,6 +560,7 @@ button, input { font: inherit; color: inherit; }
   :root { --pad-x: 64px; }
 }
 @media (max-width: 1320px) {
+  .footer__bottom { flex-direction: column; gap: 8px; }
   .nav { display: none; }
   .burger { display: block; }
   .nav.is-open {
@@ -581,6 +582,8 @@ button, input { font: inherit; color: inherit; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .step::after { display: none; }
   .form { flex-basis: 480px; width: 480px; }
+  .footer__top { flex-direction: column; }
+  .footer__cols { gap: 48px; flex-wrap: wrap; }
 }
 @media (max-width: 1023px) {
   :root { --pad-x: 40px; }
