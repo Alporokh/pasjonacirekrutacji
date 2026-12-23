@@ -2,3 +2,5 @@
 .taste-skill/
 .impeccable/
 shots/
+# Local Cloudflare tests
+.wrangler/

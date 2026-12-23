@@ -1,0 +1,29 @@
+# Keep the Cloudflare test address out of Google
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Design library demos: not part of the public site
+/assets/backgrounds/*
+  X-Robots-Tag: noindex
+/assets/components/*
+  X-Robots-Tag: noindex
+/assets/diagrams/*
+  X-Robots-Tag: noindex
+/assets/effects/*
+  X-Robots-Tag: noindex
+/assets/icons/*
+  X-Robots-Tag: noindex
+/assets/layout/*
+  X-Robots-Tag: noindex
+/assets/moments/*
+  X-Robots-Tag: noindex
+/assets/motion/*
+  X-Robots-Tag: noindex
+/assets/objects/*
+  X-Robots-Tag: noindex
+/assets/scenes/*
+  X-Robots-Tag: noindex
+/assets/ui/*
+  X-Robots-Tag: noindex
+/assets/starter*
+  X-Robots-Tag: noindex
