@@ -395,7 +395,7 @@ button, input { font: inherit; color: inherit; }
 .footer__cols .label { color: var(--text-inverse-muted); }
 .footer__cols a { position: relative; transition: color .2s; }
 .footer__cols a:hover { color: var(--sky); }
-.footer__bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--bg-inverse-raised); font-size: 14px; line-height: 1.5; color: var(--text-inverse-muted); white-space: pre; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--bg-inverse-raised); font-size: 14px; line-height: 1.5; color: var(--text-inverse-muted); white-space: pre; }
 .footer__bottom a:hover { color: #fff; }
 
 /* ======================================================
